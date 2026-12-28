@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0d1832">
+  <meta name="description" content="SPEEDCUBING! — Cronometro a due sensori, scramble Singmaster e statistiche per tornei scolastici.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="SPEEDCUBING!">
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./styles.css">
+  <title>SPEEDCUBING! · Timer & torneo</title>
+</head>
+<body>
+  <div class="app-shell" id="appShell">
+    <header class="topbar">
+      <div class="brand" aria-label="SPEEDCUBING">
+        <img src="./icons/icon.svg" alt="" width="52" height="52">
+        <div><h1>SPEEDCUBING<span>!</span></h1><p>TIMER &amp; TORNEO</p></div>
+      </div>
+      <div class="top-actions">
+        <button id="themeBtn" class="icon-btn" type="button" title="Cambia tema" aria-label="Cambia tema">☀</button>
+        <button id="soundBtn" class="icon-btn" type="button" title="Attiva o disattiva l'audio" aria-label="Attiva o disattiva l'audio">♪</button>
+        <button id="fullscreenBtn" class="icon-btn" type="button" title="Schermo intero" aria-label="Schermo intero">⛶</button>
+        <button id="infoBtn" class="icon-btn" type="button" title="Informazioni e istruzioni" aria-label="Informazioni e istruzioni">i</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="athlete-panel panel" aria-label="Partecipante">
+        <div class="athlete-row">
+          <label for="studentSelect" class="field-label">ATLETA</label>
+          <select id="studentSelect" aria-label="Studente selezionato"></select>
+          <button type="button" class="small-button" id="addStudentBtn">+ Nuovo</button>
+          <button type="button" class="subtle-button" id="renameStudentBtn" title="Rinomina atleta">Rinomina</button>
+        </div>
+      </section>
+
+      <section class="timer-panel" aria-label="Cronometro speedcubing">
+        <div class="timer-headline"><span class="mini-tag">DUAL TOUCH</span> <span id="timerModeLabel">Cronometro a due sensori</span></div>
+        <div class="timer-layout" id="timerLayout">
+          <div class="touch-pad left" id="padLeft" data-pad="left" role="button" tabindex="0" aria-label="Sensore sinistro, tasto A">
+            <div class="pad-inner">
+              <div class="pad-target"><span class="finger-icon">☝</span></div>
+              <strong>SINISTRA</strong><small>INDICE · A</small>
+            </div>
+          </div>
+          <div class="timer-center" aria-live="off">
+            <div id="statusDot" class="status-indicator"></div>
+            <div class="timer-value" id="timerDisplay" aria-label="Tempo misurato">0.00</div>
+            <div id="timerStatus" class="timer-status" role="status" aria-live="polite">APPOGGIA ENTRAMBI GLI INDICI</div>
+            <div id="timerHint" class="timer-hint">Tieni premuto fino al verde</div>
+          </div>
+          <div class="touch-pad right" id="padRight" data-pad="right" role="button" tabindex="0" aria-label="Sensore destro, tasto L">
+            <div class="pad-inner">
+              <div class="pad-target"><span class="finger-icon">☝</span></div>
+              <strong>DESTRA</strong><small>INDICE · L</small>
+            </div>
+          </div>
+        </div>
+        <div class="timer-bottom">
+          <button type="button" class="small-button inspection-button" id="inspectionBtn">Avvia ispezione · 15 s</button>
+          <span id="inspectionLabel" class="inspection-label">Ispezione facoltativa, disattivata</span>
+        </div>
+      </section>
+
+      <section class="scramble-section panel" aria-labelledby="scrambleTitle">
+        <div class="section-heading"><div><div class="eyebrow">CUBO 3 × 3 × 3</div><h2 id="scrambleTitle">Scramble Singmaster</h2></div><div class="section-controls"><label class="select-with-label">Mosse <select id="scrambleLength"><option value="20">20</option><option value="25">25</option></select></label><button id="newScrambleBtn" type="button" class="primary-button">↻ Nuovo scramble</button></div></div>
+        <div id="scrambleText" class="scramble-text" aria-label="Sequenza di mischiamento"></div>
+        <div class="scramble-footer"><span><b>R</b> destra · <b>L</b> sinistra · <b>U</b> alto · <b>D</b> basso · <b>F</b> fronte · <b>B</b> retro</span><button type="button" id="copyScrambleBtn" class="text-button">Copia sequenza</button></div>
+        <div class="scramble-note">Parti dal cubo risolto, con il bianco in alto e il verde davanti; mantieni questo orientamento durante il miscuglio. La notazione ' indica un quarto di giro antiorario; 2 indica mezzo giro. Scramble didattico casuale, non ufficiale WCA.</div>
+      </section>
+
+      <section class="stats-section" aria-labelledby="statsTitle">
+        <div class="section-heading"><div><div class="eyebrow">LE PRESTAZIONI</div><h2 id="statsTitle">Statistiche</h2></div><label class="switch-label"><input id="autoScramble" type="checkbox" checked><span>Nuovo scramble dopo ogni prova</span></label></div>
+        <div class="stat-grid">
+          <article class="stat-card"><span>Prove</span><strong id="statCount">0</strong><small>Totali registrate</small></article>
+          <article class="stat-card highlight"><span>Media aritmetica</span><strong id="statMean">—</strong><small>Tempi validi</small></article>
+          <article class="stat-card"><span>Record</span><strong id="statBest">—</strong><small>Miglior risultato</small></article>
+          <article class="stat-card"><span>Ultime 5</span><strong id="statLast5">—</strong><small>Media aritmetica</small></article>
+        </div>
+        <div class="substats" id="subStats">Ultime 3: — · Ultime 12: — · Ao5 gara: —</div>
+      </section>
+
+      <section class="history-section panel" aria-labelledby="historyTitle">
+        <div class="section-heading history-heading"><div><div class="eyebrow">RISULTATI</div><h2 id="historyTitle">Storico prove</h2></div><div class="history-actions"><button id="exportCsvBtn" type="button" class="small-button">Esporta CSV</button><button id="exportBackupBtn" type="button" class="small-button">Backup JSON</button><button id="importBackupBtn" type="button" class="small-button">Importa</button><input id="importFile" type="file" accept=".json,application/json" hidden></div></div>
+        <div class="results-table-wrap"><table class="results-table"><thead><tr><th>Prova</th><th>Tempo</th><th>Esito</th><th>Data</th><th>Azioni</th></tr></thead><tbody id="resultsBody"><tr><td colspan="5" class="empty">Nessuna prova registrata.</td></tr></tbody></table></div>
+        <div class="history-footer"><span id="historyCaption">I risultati sono salvati su questo dispositivo.</span><button id="clearResultsBtn" class="danger-link" type="button">Cancella prove atleta</button></div>
+      </section>
+    </main>
+
+    <footer><span>SPEEDCUBING! · Un'app alla Flavio</span><span>Funziona anche offline · v1.0</span></footer>
+  </div>
+
+  <dialog id="infoDialog" class="info-dialog"><div class="dialog-head"><h2>Come si usa SPEEDCUBING!</h2><button id="closeInfoBtn" type="button" class="icon-btn" aria-label="Chiudi">×</button></div>
+    <div class="dialog-content">
+      <h3>Cronometraggio</h3>
+      <ol><li>Seleziona lo studente e mescola il cubo seguendo lo scramble.</li><li>Appoggia contemporaneamente i due indici sui sensori laterali. Dopo circa mezzo secondo l'indicatore diventa verde.</li><li>Stacca almeno un dito: il cronometro parte immediatamente. Solleva poi entrambe le mani dai sensori.</li><li>Quando hai completato il cubo, tocca nuovamente entrambi i sensori per fermare il tempo.</li></ol>
+      <p>Su computer puoi usare contemporaneamente i tasti <kbd>A</kbd> e <kbd>L</kbd> al posto delle dita. Utilizza un dispositivo che supporti il multitouch per la prova su schermo.</p>
+      <h3>Tempi e classifiche</h3><p>Ogni prova viene associata all'atleta selezionato, al momento e alla sequenza di mosse. Le statistiche includono media aritmetica totale, record, ultime 3, 5 e 12 prove e media Ao5. Puoi applicare manualmente +2 o DNF. I risultati restano sul dispositivo: esporta un backup JSON prima di cancellare i dati del browser o cambiare dispositivo.</p>
+      <h3>Ispezione</h3><p>Il pulsante "Avvia ispezione" avvia il conto alla rovescia di 15 secondi e segnala con un suono gli 8 e 12 secondi trascorsi. Un avvio da 15 a meno di 17 secondi comporta +2; da 17 secondi DNF. Puoi anche non usare l'ispezione.</p>
+      <h3>Scramble</h3><p>Parti dal cubo risolto con il bianco in alto e il verde davanti, mantenendo questa orientazione. Le sequenze 3×3 usano notazione Singmaster e mosse pseudocasuali generate dal browser (con un generatore crittografico quando disponibile). Non sono scramble random-state certificati; per eventi WCA ufficiali occorre un generatore autorizzato.</p>
+      <h3>Nota tecnica</h3><p>Il timer si basa su <code>performance.now()</code>, ad alta risoluzione. La visualizzazione è al centesimo di secondo. Touchscreen, browser e dispositivi possono introdurre latenza: SPEEDCUBING! è pensata per allenamenti e tornei scolastici, non come cronometro omologato WCA.</p>
+      <h3>Crediti</h3><p>Ideazione didattica: Flavio Naretti. Progetto e sviluppo realizzati con ChatGPT. Nessun tracciamento, pubblicità o server necessario.</p>
+    </div>
+    <button id="closeInfoBottomBtn" class="primary-button dialog-close" type="button">Ho capito!</button>
+  </dialog>
+
+  <dialog id="studentDialog" class="student-dialog"><form method="dialog" id="studentForm"><h2 id="studentDialogTitle">Nuovo atleta</h2><label for="studentName">Nome o identificativo</label><input id="studentName" maxlength="60" required autocomplete="off" placeholder="Es. Alessandro Rossi"><div class="dialog-actions"><button type="button" id="cancelStudentBtn" class="small-button">Annulla</button><button type="submit" id="saveStudentBtn" class="primary-button">Salva</button></div></form></dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="./app.js" defer></script>
+</body>
+</html>
